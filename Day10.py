@@ -28,6 +28,36 @@
 # That 
 # Dandy
 
+#apparently something else i can do is set a varible equal to a function name
+
+def potato_salad(input1, input2):
+    print(input1, input2)
+
+cornchips = potato_salad
+
+cornchips('potato', 'salad')
+
+#this apparently can be used with a dictionary
+
+def poato(once,twice):
+    print(once,twice)
+
+def potato(once,twice):
+    print(once,twice)
+
+def potao(once,twice):
+    print(once,twice)
+
+somefunstuff = {
+    'k': poato,
+    'j': potato,
+    'l': potao
+}
+
+somefunstuff['k']('potato','salad')
+
+# i dont see the point of ever needing this but knowing the syntax will be good for debugging other peoples code
+
 def add(n1, n2):
     return n1+n2
 
