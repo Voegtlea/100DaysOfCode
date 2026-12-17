@@ -20,7 +20,7 @@
 import random
 
 def dealCards(deck):
-    randValue = random.randint(0,len(deck))
+    randValue = random.randint(0,len(deck) - 1)
     card = deck[randValue]
     del deck[randValue]
     return card
@@ -44,6 +44,16 @@ def generateDeck(deck):
             deck.append(10)
             deck.append(10)
 
+def handTotals(Hand):
+    cardValue = 0
+    for i in Hand:
+        cardValue = cardValue + i
+    return cardValue
+
+def showHand(Hand):
+    for i in Hand:               
+        print(i)
+     
 deck = []
 
 playerHand = []
@@ -51,46 +61,90 @@ dealerHand = []
 
 gameEndFlag = False
 
-generateDeck(deck)
+while gameEndFlag == False:
+    generateDeck(deck)
 
-print(deck)
+    #print(deck)
 
-playerHand.append(dealCards(deck))
-dealerHand.append(dealCards(deck))
+    playerHand.append(dealCards(deck))
+    dealerHand.append(dealCards(deck))
 
-playerHand.append(dealCards(deck))
-dealerHand.append(dealCards(deck))
+    playerHand.append(dealCards(deck))
+    dealerHand.append(dealCards(deck))
 
-playerTotal = playerHand[0] + playerHand[1]
-dealerTotal = dealerHand[0] + dealerHand[1]
+    playerTotal = handTotals(playerHand)
+    dealerTotal = handTotals(dealerHand)
 
-print(deck)
+    #print(deck)
 
-print(f"you have a {playerHand[0]} and a {playerHand[1]} for a total of {playerTotal}")
-print(f"The dealer is showing a {dealerHand[0]}")
-print(f"The dealer actually has a {dealerHand[0]} and a {dealerHand[1]} for a total of {dealerTotal}")
+    
+    #print(f"The dealer actually has a {dealerHand[0]} and a {dealerHand[1]} for a total of {dealerTotal}")
+    
+    nextPlayFlag = False
 
-nextPlay = input(f"Do you want to 'a' stand, 'b' hit, 'c' split or 'd' run away screaming.")
+    while nextPlayFlag == False:
+        print(f"you have")
+        showHand(playerHand)
+        print(f"For a total of {handTotals(playerHand)}")
+        print(f"The dealer is showing a {dealerHand[0]}")
+        nextPlay = input(f"Do you want to 'a' stand, 'b' hit, or 'd' run away screaming.")
 
-if nextPlay =='a':
-    print(f"you have a {playerHand[0]} and a {playerHand[1]} for a total of {playerTotal}")
-    print(f"The dealer has a {dealerHand[0]} and a {dealerHand[1]} for a total of {dealerTotal}")
+        if nextPlay =='a':
 
-    if dealerHand > playerHand:
-        print("sorry you lost")
-    elif dealerHand < playerHand:
-        print("you win")
-    elif playerHand == dealerHand:
-        print("the game is a tie")
-    else:
-        print("something went wrong")
-        gameEndFlag == True
-elif nextPlay == 'b':
-    print("TODO 2nd")
-elif nextPlay == 'c':
-    print("TODO 3rd")
-elif nextPlay == 'd':
-    print("TODO 1st")
-else:
-    print(f"{nextPlay} is not an option")
-    print("TODO 0nrd make this option loop the next play selection until the player selects a proper selection")
+            dealerTotal = handTotals(dealerHand)
+            while dealerTotal < 17:
+                dealerHand.append(dealCards(deck))
+                dealerTotal = handTotals(dealerHand)
+
+            print("Your have: ")
+            showHand(playerHand)            
+            playerTotal = handTotals(playerHand)
+            print(f"For a total of: {playerTotal}")
+
+            print("The dealer has:")
+            showHand(dealerHand)
+            dealerTotal = handTotals(dealerHand)
+            print(f"For a total of: {dealerTotal}")
+
+            if dealerTotal > 21 and playerTotal <= 21:
+                print("Dealer busts, You win.")
+            elif dealerTotal <= 21 and playerTotal > 21:
+                print("You bust, dealer wins.")
+            elif dealerTotal > 21 and playerTotal > 21:
+                print("both bust, it's a tie")
+            elif dealerTotal > playerTotal:
+                print("dealer wins")
+            elif dealerTotal < playerTotal:
+                print("you win")
+            elif playerTotal == dealerTotal:
+                print("the game is a tie")
+            else:
+                print("something went wrong")
+                gameEndFlag = True
+                nextPlayFlag = True            
+           
+            anotherHandFlag = False
+            while anotherHandFlag == False:
+                gameEnd = input("to play again press 'y', to end the game press 'n'")
+                if gameEnd == 'y':
+                    anotherHandFlag = True
+                    nextPlayFlag = True
+                    dealerHand.clear()
+                    playerHand.clear()
+                    deck.clear()
+                elif gameEnd == 'n':
+                    anotherHandFlag = True
+                    nextPlayFlag = True
+                    gameEndFlag = True
+                else:
+                    print("that is not a valid choice")
+
+            
+        elif nextPlay == 'b':
+            playerHand.append(dealCards(deck))
+        elif nextPlay == 'd':
+            nextPlayFlag = True
+            gameEndFlag = True
+        else:
+            print(f"{nextPlay} is not an option")
+            
